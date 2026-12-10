@@ -14,6 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://voliaquiz.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Vercel Web Analytics is loaded dynamically via script injection in the JavaScript below -->
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@300;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE ocasião: quiz de marca, no mesmo visual do site Vòlia
@@ -275,9 +276,23 @@ function tela(){
     }catch(e){aviso.textContent='Clique com o botão direito na imagem para salvar.'}
   };
 }
-// contagem de visitas e de perfis (Vercel Analytics), só no site publicado
+// Vercel Web Analytics - contagem de visitas e de perfis
+// Initialize analytics queue before loading script
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+// Only load analytics on production sites
 const NO_SITE=/vercel\.app$|voliacosmeticos\.com\.br$/.test(location.hostname);
-if(NO_SITE){const s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.append(s);const v=document.createElement('script');v.defer=true;v.src='/_vercel/speed-insights/script.js';document.head.append(v)}
+if(NO_SITE){
+  // Vercel Web Analytics
+  const s=document.createElement('script');
+  s.defer=true;
+  s.src='/_vercel/insights/script.js';
+  document.head.append(s);
+  // Vercel Speed Insights
+  const v=document.createElement('script');
+  v.defer=true;
+  v.src='/_vercel/speed-insights/script.js';
+  document.head.append(v);
+}
 function rota(c){if(NO_SITE&&location.pathname!==c)history.pushState(null,'',c)}
 // base comum das imagens 1080x1920
 async function base(){
